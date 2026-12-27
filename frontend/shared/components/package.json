@@ -1,0 +1,39 @@
+{
+  "name": "@app/components",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "build": "vue-tsc -p tsconfig.json && vite build",
+    "typecheck": "vue-tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "bwip-js": "^4.11.4",
+    "d3-force": "^3.0.1",
+    "d3-sankey": "^0.12.3",
+    "markdown-it": "^14.3.4"
+  },
+  "peerDependencies": {
+    "vue": "^3.5.0",
+    "vuetify": "^4.3.0"
+  },
+  "devDependencies": {
+    "@app/tooling": "workspace:*",
+    "@types/d3-force": "^3.0.10",
+    "@types/d3-sankey": "^0.12.4",
+    "@types/markdown-it": "^14.2.0",
+    "@types/node": "^22.19.0",
+    "@vitejs/plugin-vue": "^6.1.1",
+    "@vue/test-utils": "^2.6.0",
+    "jsdom": "^31.0.1",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2",
+    "vue": "^3.5.47",
+    "vue-tsc": "^3.4.0",
+    "vuetify": "^4.3.6"
+  }
+}

@@ -1,0 +1,39 @@
+# -----------------------------------------------------------------------------
+# InfluxDB 2: time series (telemetry history). Dedicated container + volumes.
+# The first start creates org, bucket, retention and the admin token from .env.
+# -----------------------------------------------------------------------------
+services:
+  influxdb:
+    image: influxdb:2.7-alpine
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    environment:
+      DOCKER_INFLUXDB_INIT_MODE: setup
+      DOCKER_INFLUXDB_INIT_USERNAME: ${INFLUX_ADMIN_USER:-admin}
+      DOCKER_INFLUXDB_INIT_PASSWORD: ${INFLUX_ADMIN_PASSWORD:?INFLUX_ADMIN_PASSWORD missing - run the CLI setup}
+      DOCKER_INFLUXDB_INIT_ORG: ${INFLUX_ORG:-modular-admin}
+      DOCKER_INFLUXDB_INIT_BUCKET: ${INFLUX_BUCKET:-telemetry}
+      DOCKER_INFLUXDB_INIT_RETENTION: ${INFLUX_RETENTION:-30d}
+      DOCKER_INFLUXDB_INIT_ADMIN_TOKEN: ${INFLUX_TOKEN:?INFLUX_TOKEN missing - run the CLI setup}
+    ports:
+      - "127.0.0.1:${INFLUX_PORT:-8086}:8086"
+    volumes:
+      - influxdb-data:/var/lib/influxdb2
+      - influxdb-config:/etc/influxdb2
+    healthcheck:
+      test: ["CMD", "influx", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+    labels:
+      modular-admin.datastore: influxdb
+
+volumes:
+  influxdb-data:
+  influxdb-config:

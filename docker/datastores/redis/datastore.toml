@@ -1,0 +1,22 @@
+# Data store manifest, read by the control-center CLI (docker/datastores/README.md).
+key = "redis"
+title = "Redis"
+icon = "◆"
+description = "Sessions (überstehen Backend-Neustarts)"
+order = 20
+port_env = "REDIS_PORT"
+default_port = 6379
+volumes = ["redis-data"]
+backup = "none"
+
+[secrets]
+REDIS_PASSWORD = 24
+
+[derived]
+REDIS_URL = "redis://:{REDIS_PASSWORD}@127.0.0.1:{REDIS_PORT}/0"
+
+[test]
+reset = ["redis-cli", "-n", "15", "FLUSHDB"]
+
+[test.env]
+TEST_REDIS_URL = "redis://:{REDIS_PASSWORD}@127.0.0.1:{REDIS_PORT}/15"

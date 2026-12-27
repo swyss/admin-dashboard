@@ -1,0 +1,13 @@
+packages:
+  - frontend/app
+  - frontend/modules/*
+  - frontend/shared/*
+  - frontend/tooling
+
+# pnpm settings (pnpm 11+ reads them only here, not from .npmrc)
+engineStrict: true
+autoInstallPeers: true
+
+# Dependencies allowed to run install scripts (everything else is blocked)
+allowBuilds:
+  esbuild: true

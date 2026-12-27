@@ -1,0 +1,21 @@
+{
+  "name": "@app/tooling",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./vite-lib": "./vite-lib.ts",
+    "./vitest.setup": "./vitest.setup.ts"
+  },
+  "dependencies": {
+    "@vitejs/plugin-vue": "^6.1.1",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.0"
+  }
+}

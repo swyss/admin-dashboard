@@ -1,0 +1,28 @@
+# Data store manifest, read by the control-center CLI (docker/datastores/README.md).
+key = "influxdb"
+title = "InfluxDB"
+icon = "📈"
+description = "Zeitreihen (Telemetrie-Historie, Web-UI)"
+order = 30
+port_env = "INFLUX_PORT"
+default_port = 8086
+volumes = ["influxdb-data", "influxdb-config"]
+backup = "none"
+web_ui = true
+
+[secrets]
+INFLUX_ADMIN_PASSWORD = 24
+INFLUX_TOKEN = 40
+
+[derived]
+INFLUX_URL = "http://127.0.0.1:{INFLUX_PORT}"
+
+# Tests use a separate bucket with 1 h retention, recreated before each run
+[test]
+reset = ["sh", "-c", "influx bucket delete -n telemetry_test >/dev/null 2>&1; influx bucket create -n telemetry_test -r 1h >/dev/null"]
+
+[test.env]
+TEST_INFLUX_URL = "http://127.0.0.1:{INFLUX_PORT}"
+TEST_INFLUX_TOKEN = "{INFLUX_TOKEN}"
+TEST_INFLUX_ORG = "{INFLUX_ORG}"
+TEST_INFLUX_BUCKET = "telemetry_test"

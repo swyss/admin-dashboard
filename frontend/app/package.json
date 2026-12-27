@@ -1,0 +1,49 @@
+{
+  "name": "@app/shell",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc -p tsconfig.json && vite build",
+    "preview": "vite preview",
+    "typecheck": "vue-tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@app/api": "workspace:*",
+    "@app/components": "workspace:*",
+    "@app/core": "workspace:*",
+    "@app/module-automation": "workspace:*",
+    "@app/module-calendar": "workspace:*",
+    "@app/module-dashboard": "workspace:*",
+    "@app/module-home": "workspace:*",
+    "@app/module-ledger": "workspace:*",
+    "@app/module-network": "workspace:*",
+    "@app/module-notes": "workspace:*",
+    "@app/module-process": "workspace:*",
+    "@app/module-relationship": "workspace:*",
+    "@app/module-settings": "workspace:*",
+    "@app/module-showcase": "workspace:*",
+    "@app/module-smarthome": "workspace:*",
+    "@app/module-system": "workspace:*",
+    "@app/module-tasks": "workspace:*",
+    "@app/module-weather": "workspace:*",
+    "@mdi/font": "^7.4.47",
+    "pinia": "^4.1.0",
+    "vue": "^3.5.47",
+    "vue-i18n": "^11.4.25",
+    "vue-router": "^5.6.1",
+    "vuetify": "^4.3.6"
+  },
+  "devDependencies": {
+    "@app/tooling": "workspace:*",
+    "@types/node": "^22.19.0",
+    "@vitejs/plugin-vue": "^6.1.1",
+    "@vue/test-utils": "^2.6.0",
+    "jsdom": "^31.0.1",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2",
+    "vue-tsc": "^3.4.0"
+  }
+}

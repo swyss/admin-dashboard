@@ -1,0 +1,23 @@
+node_modules/
+dist/
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+.DS_Store
+# IDE: user-specific state
+.idea/workspace.xml
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+# Runtime (CLI state, logs) and local data
+.run/
+backups/
+# Local working copies of the git-backed apps
+data/

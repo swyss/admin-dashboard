@@ -1,0 +1,4 @@
+# Keep the virtual environment inside the project (.venv) so the CLI can find
+# the interpreter for detached backend processes on every OS.
+[virtualenvs]
+in-project = true

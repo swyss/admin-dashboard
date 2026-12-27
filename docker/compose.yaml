@@ -1,0 +1,15 @@
+# -----------------------------------------------------------------------------
+# Modular Admin data stores. Every database runs in its own dedicated
+# container with its own volumes; no database engine runs on the client.
+#
+# Managed by the control-center CLI (python admin.py > Datenbanken). Values come from the
+# project .env (created by the CLI setup). Ports are bound to 127.0.0.1 only.
+#
+# Adding a data store: see docker/datastores/README.md
+# -----------------------------------------------------------------------------
+name: modular-admin
+
+include:
+  - path: datastores/postgres/compose.yaml
+  - path: datastores/redis/compose.yaml
+  - path: datastores/influxdb/compose.yaml

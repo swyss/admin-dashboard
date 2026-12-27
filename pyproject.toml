@@ -1,0 +1,79 @@
+[project]
+name = "modular-admin"
+version = "0.11.0"
+description = "Modular Admin: Python backend (FastAPI) and control-center CLI for the Vue frontend"
+readme = "README.md"
+requires-python = ">=3.12,<3.15"
+dependencies = [
+  # Backend
+  "fastapi>=0.168,<1",
+  "uvicorn[standard]>=0.58,<1",
+  "pydantic>=2.14,<3",
+  "pydantic-settings>=2.16,<3",
+  "httpx>=0.29,<1",
+  "sqlalchemy>=2.1,<3",
+  "psycopg[binary]>=3.3,<4",
+  "redis>=8.2,<9",
+  # Control-center CLI
+  "rich>=15,<16",
+  "psutil>=7.2,<8",
+  "defusedxml (>=0.7,<1)",
+  "pyyaml (>=6.0,<7)",
+  "cryptography (>=46,<47)",
+  "python-dateutil (>=2.9,<3)",
+]
+
+[tool.poetry]
+packages = [
+  { include = "app", from = "backend" },
+  { include = "admin_cli", from = "cli" },
+]
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^9.2"
+pytest-asyncio = "^1.5"
+ruff = "^0.17"
+mypy = "^2.5"
+types-psutil = "^7.2"
+types-defusedxml = "^0.7.0.20260504"
+types-pyyaml = "^6.0.12.20261220"
+types-python-dateutil = ">=2.9"
+
+[build-system]
+requires = ["poetry-core>=2.0,<3"]
+build-backend = "poetry.core.masonry.api"
+
+# -----------------------------------------------------------------------------
+# Tooling
+# -----------------------------------------------------------------------------
+[tool.pytest.ini_options]
+testpaths = ["backend/tests", "cli/tests_cli"]
+pythonpath = ["backend", "cli"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+filterwarnings = ["ignore:Using `httpx` with"]
+markers = ["postgres: needs TEST_DATABASE_URL", "redis: needs TEST_REDIS_URL"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = ["frontend", "node_modules"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "ASYNC", "RUF", "SIM", "PTH"]
+ignore = ["S101", "S603", "S607"]
+
+[tool.ruff.lint.per-file-ignores]
+"backend/tests/**" = ["S105", "S106", "S311"]
+"cli/tests_cli/**" = ["S105", "S106", "S108", "S311"]
+"backend/app/services/simulator.py" = ["S311"]
+"backend/app/services/home/demo.py" = ["S311"]
+# German UI text uses typographic characters (›, –, ·) on purpose
+"cli/admin_cli/**" = ["RUF001"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+plugins = ["pydantic.mypy"]
+mypy_path = ["backend", "cli"]
+explicit_package_bases = true

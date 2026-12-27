@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="VcsDirectoryMappings">
+    <mapping directory="" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/data/repos/calendar" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/data/repos/ledger" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/data/repos/notes" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/data/repos/tasks" vcs="Git" />
+  </component>
+</project>
