@@ -1,5 +1,7 @@
 # Modular Admin
 
+🌐 **Language** | [English](README_EN.md) | [Deutsch](README.md)
+
 Modulare Admin-Plattform mit Python-Backend (FastAPI), Vue-3/Vuetify-Frontend und Datenbanken in Docker-Containern. Die ganze Anwendung wird über **einen einzigen Einstiegspunkt** gestartet und verwaltet:
 
 ```text
