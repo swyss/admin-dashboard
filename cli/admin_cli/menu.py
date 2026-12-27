@@ -26,6 +26,7 @@ from admin_cli.checks import prerequisites
 from admin_cli.datastores import ManifestError
 from admin_cli.docker import BackupFile, DockerError
 from admin_cli.envfile import read_env, write_env
+from admin_cli.messages import MessageKey, t
 from admin_cli.orchestrator import LogLevel, OperationError, Orchestrator, TestSuite
 from admin_cli.output import checks_table, env_table, log_line, status_table
 from admin_cli.procs import tail
@@ -62,7 +63,7 @@ class ControlMenu:
         """Runs until the user quits; returns the last known statuses."""
         statuses = self.orch.status()
         if running := [s.spec.label for s in statuses if s.is_up]:
-            self._log("info", f"Laufende Dienste gefunden: {', '.join(running)}")
+            self._log("info", f"{t(MessageKey.RUNNING_SERVICES)}: {', '.join(running)}")
         while True:
             statuses = self.orch.status()
             items = self._main_items(statuses)
@@ -84,25 +85,25 @@ class ControlMenu:
 
     def _main_items(self, statuses: Sequence[ServiceStatus]) -> list[Item]:
         items = [
-            Item("1", "Alles starten · Entwicklung", lambda: self.orch.start_all("dev"), "Datenbanken, Backend, Vite"),
-            Item("2", "Alles starten · Produktion", lambda: self.orch.start_all("prod"), "Build, Backend liefert aus"),
-            Item("3", "Alles stoppen", self._stop_all, "Daten bleiben erhalten"),
+            Item("1", t(MessageKey.START_ALL_DEV), lambda: self.orch.start_all("dev"), t(MessageKey.HINT_START_DEV)),
+            Item("2", t(MessageKey.START_ALL_PROD), lambda: self.orch.start_all("prod"), t(MessageKey.HINT_START_PROD)),
+            Item("3", t(MessageKey.STOP_ALL), self._stop_all, t(MessageKey.HINT_STOP_ALL)),
             Item(
                 "4",
-                "Nur App stoppen",
+                t(MessageKey.STOP_ALL_NO_CONTAINERS),
                 lambda: self.orch.stop_all(include_containers=False),
-                "Datenbanken laufen weiter",
+                t(MessageKey.HINT_STOP_NO_CONTAINERS),
             ),
         ]
         for key, spec in zip(self._service_numbers().values(), self.orch.catalogue.services, strict=True):
             items.append(Item(key, spec.label, functools.partial(self._service_menu, spec), pause=False))
         items += [
-            Item("o", "Anwendung im Browser öffnen", self._open_app),
-            Item("l", "Logs", self._logs_menu, pause=False),
+            Item("o", t(MessageKey.OPEN_APP), self._open_app),
+            Item("l", t(MessageKey.LOGS), self._logs_menu, pause=False),
             Item("d", "Daten & Backups", self._data_menu, pause=False),
             Item("c", "Diagnose", self._diagnose),
             Item("k", "Konfiguration", self._config_menu, pause=False),
-            Item("t", "Tests", self._tests_menu, pause=False),
+            Item("t", t(MessageKey.TESTS), self._tests_menu, pause=False),
             Item("w", "Werkzeuge", self._tools_menu, pause=False),
         ]
         return items
@@ -158,9 +159,9 @@ class ControlMenu:
             self.console.print(status_table([status]))
             self.console.print()
             items = [
-                Item("1", "Starten", lambda: self.orch.start(spec.key)),
-                Item("2", "Stoppen", lambda: self.orch.stop(spec.key)),
-                Item("3", "Neu starten", lambda: self.orch.restart(spec.key)),
+                Item("1", t(MessageKey.SERVICE_START), lambda: self.orch.start(spec.key)),
+                Item("2", t(MessageKey.SERVICE_STOP), lambda: self.orch.stop(spec.key)),
+                Item("3", t(MessageKey.SERVICE_RESTART), lambda: self.orch.restart(spec.key)),
                 Item("4", "Log anzeigen (letzte 40 Zeilen)", lambda: self._show_log(spec.key, 40)),
             ]
             if spec.kind is Kind.PROCESS:
@@ -259,7 +260,7 @@ class ControlMenu:
     def _backup(self) -> None:
         capable = self.orch.docker.backup_capable()
         if not capable:
-            self._log("warning", "Keine Datenbank mit Backup-Unterstützung")
+            self._log("warning", t(MessageKey.NO_BACKUP_CAPABLE_DB))
             return
         index = 0 if len(capable) == 1 else self._choose([self.orch.catalogue[k].label for k in capable])
         if index is None:
@@ -400,7 +401,7 @@ class ControlMenu:
 
     def _open_app(self) -> None:
         if not any(s.spec.key in ("backend", "frontend") and s.is_up for s in self.orch.status()):
-            self._log("warning", "Die Anwendung läuft nicht (Eintrag 1 startet sie)")
+            self._log("warning", t(MessageKey.APP_NOT_RUNNING))
             return
         self._open(self.orch.app_url())
 

@@ -15,6 +15,7 @@ import httpx
 
 from admin_cli.datastores import Datastore
 from admin_cli.envfile import read_env
+from admin_cli.messages import MessageKey, t
 from admin_cli.paths import ProjectPaths
 
 if TYPE_CHECKING:
@@ -58,9 +59,9 @@ def pnpm_command() -> list[str] | None:
 
 def docker_daemon() -> tuple[bool, str]:
     if shutil.which("docker") is None:
-        return False, "docker nicht gefunden"
+        return False, t(MessageKey.DOCKER_NOT_FOUND)
     version = run_version(["docker", "info", "--format", "{{.ServerVersion}}"], timeout=10)
-    return (True, version) if version else (False, "Docker läuft nicht")
+    return (True, version) if version else (False, t(MessageKey.DOCKER_REQUIRED))
 
 
 def prerequisites(

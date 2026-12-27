@@ -13,6 +13,7 @@ from pathlib import Path
 
 from admin_cli.datastores import Datastore, required_secrets
 from admin_cli.envfile import read_env
+from admin_cli.messages import MessageKey, t
 from admin_cli.paths import ProjectPaths
 
 PROJECT = "modular-admin"
@@ -99,7 +100,7 @@ class DockerManager:
                 env=env,
             )
         except subprocess.TimeoutExpired as exc:
-            raise DockerError(f"Zeitüberschreitung: {' '.join(cmd[1:4])} …") from exc
+            raise DockerError(f"{t(MessageKey.TIMEOUT)}: {' '.join(cmd[1:4])} …") from exc
         except OSError as exc:
             raise DockerError(str(exc)) from exc
         if check and result.returncode != 0:
@@ -271,7 +272,7 @@ class DockerManager:
     def restore(self, service: str, backup: Path) -> None:
         directory = self._backup_dir(service)
         if not backup.is_file() or backup.parent.resolve() != directory.resolve():
-            raise DockerError("Ungültige Backup-Datei")
+            raise DockerError(t(MessageKey.INVALID_BACKUP_FILE))
         script = 'pg_restore -U "$POSTGRES_USER" -d "$POSTGRES_DB" --clean --if-exists --no-owner'
         cmd = self.compose_cmd("exec", "-T", service, "sh", "-c", script)
         with backup.open("rb") as source:

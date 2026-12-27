@@ -11,6 +11,7 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
+from admin_cli.messages import MessageKey, t
 from admin_cli.paths import ProjectPaths
 
 # Words are separated by single hyphens, so that the id converts to a valid identifier
@@ -47,7 +48,7 @@ def create_module(
             "Ungültige Modul-ID: Kleinbuchstaben, Ziffern, Bindestriche; 2-41 Zeichen, Beginn mit Buchstabe"
         )
     if not ICON.match(icon):
-        raise ScaffoldError("Ungültiges Icon, erwartet z.B. mdi-file-chart")
+        raise ScaffoldError(t(MessageKey.INVALID_ICON))
 
     modules_dir = paths.root / "frontend" / "modules"
     shell_dir = paths.root / "frontend" / "app"

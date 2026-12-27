@@ -16,6 +16,8 @@ from pathlib import Path
 from typing import cast
 from urllib.parse import quote
 
+from admin_cli.messages import MessageKey, t
+
 KEY_PATTERN = re.compile(r"^[a-z][a-z0-9-]{1,30}$")
 ENV_KEY_PATTERN = re.compile(r"^[A-Z][A-Z0-9_]*$")
 PLACEHOLDER = re.compile(r"\{([A-Z][A-Z0-9_]*)\}")
@@ -86,7 +88,7 @@ def _load(manifest: Path) -> Datastore:
     secrets = _table(manifest, data, "secrets")
     for name, length in secrets.items():
         if not isinstance(length, int) or length < MIN_SECRET_LENGTH:
-            raise ManifestError(f"{manifest}: Secret {name} braucht eine Länge ≥ {MIN_SECRET_LENGTH}")
+            raise ManifestError(f"{manifest}: Secret {name} {t(MessageKey.INVALID_SECRET_LENGTH)} ≥ {MIN_SECRET_LENGTH}")
     derived = {k: str(v) for k, v in _table(manifest, data, "derived").items()}
     test = data.get("test", {})
     if not isinstance(test, dict):
@@ -98,7 +100,7 @@ def _load(manifest: Path) -> Datastore:
 
     port_env = str(need("port_env", str))
     if not ENV_KEY_PATTERN.match(port_env):
-        raise ManifestError(f"{manifest}: port_env '{port_env}' ist kein gültiger Variablenname")
+        raise ManifestError(f"{manifest}: port_env '{port_env}' {t(MessageKey.INVALID_PORT_ENV_NAME)}")
     return Datastore(
         key=key,
         title=str(need("title", str)),
@@ -124,7 +126,7 @@ def _table(manifest: Path, data: Mapping[str, object], name: str) -> dict[str, o
         raise ManifestError(f"{manifest}: [{name}] muss eine Tabelle sein")
     for key in table:
         if not ENV_KEY_PATTERN.match(key):
-            raise ManifestError(f"{manifest}: '{key}' ist kein gültiger Variablenname")
+            raise ManifestError(f"{manifest}: '{key}' {t(MessageKey.INVALID_ENV_VAR_NAME)}")
     return table
 
 
