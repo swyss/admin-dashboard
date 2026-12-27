@@ -1,4 +1,4 @@
-import { repoMessages } from '@app/repos'
+import { repoMessages } from '../../../shared/repos/src/messages'
 
 const de = {
   title: 'Notizen',
